@@ -1,6 +1,6 @@
 var formConfirm = document.querySelectorAll('form[data-confirm]')
 
-for (var i = 0; i <= formConfirm.length; i++) {
+for (var i = 0; i < formConfirm.length; i++) {
     formConfirm[i].addEventListener('submit', function (e) {
         var form = $(this);
         e.preventDefault();
@@ -17,6 +17,7 @@ for (var i = 0; i <= formConfirm.length; i++) {
             closeOnCancel: true
         }, function (isConfirm) {
             if (isConfirm) {
+                swal("Good job!", "You confirmed the action!", "success");
                 form.submit();
             }
         });
