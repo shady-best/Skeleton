@@ -5,25 +5,37 @@
 @section('page-title', 'Actions » Create')
 
 @section('page-actions')
-    <a href="{{ route('back.system.users.index') }}" class="btn btn-brand"><i class="fa fa-arrow-left"></i> Back</a>
+    <a href="{{ route('back.system.actions.index') }}" class="btn btn-brand"><i class="fa fa-arrow-left"></i> Back</a>
 @stop
 
 @section('content')
     <div class="card">
         <div class="card-block">
-            <h4 class="card-title">Create user</h4>
+            <h4 class="card-title">Create action</h4>
 
-            {!! Form::open(['method' => 'post', 'route' => ['back.system.users.store']]) !!}
+            {!! Form::open(['method' => 'post', 'route' => ['back.system.actions.store']]) !!}
             <div class="row">
-                <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4">
+                <div class="col-xs-12 col-sm-12 col-md-3 col-lg-3">
+                    {!! Form::openGroup('type', 'Type') !!}
+                    {!! Form::select('type', ['get' => 'GET', 'post' => 'POST', 'put' => 'PUT', 'delete' => 'DELETE']) !!}
+                    {!! Form::closeGroup() !!}
+                </div>
+
+                <div class="col-xs-12 col-sm-12 col-md-3 col-lg-3">
+                    {!! Form::openGroup('uri', 'URI') !!}
+                    {!! Form::text('uri') !!}
+                    {!! Form::closeGroup() !!}
+                </div>
+
+                <div class="col-xs-12 col-sm-12 col-md-3 col-lg-3">
                     {!! Form::openGroup('name', 'Name') !!}
                     {!! Form::text('name') !!}
                     {!! Form::closeGroup() !!}
                 </div>
 
-                <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4">
-                    {!! Form::openGroup('type', 'Type') !!}
-                    {!! Form::select('type', ) !!}
+                <div class="col-xs-12 col-sm-12 col-md-3 col-lg-3">
+                    {!! Form::openGroup('controller', 'Controller') !!}
+                    {!! Form::text('controller') !!}
                     {!! Form::closeGroup() !!}
                 </div>
             </div>
