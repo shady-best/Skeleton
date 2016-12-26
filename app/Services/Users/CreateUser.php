@@ -2,7 +2,7 @@
 
 namespace App\Services\Users;
 
-use App\Events\UserWasCreated;
+use App\Events\Users\UserWasCreated;
 use App\Models\User;
 use Illuminate\Support\Facades\Validator;
 
@@ -37,7 +37,6 @@ class CreateUser
         }
 
         $user = new User();
-        $user->role_id = 1;
         $user->name = $data['name'];
         $user->email = $data['email'];
         $user->password = bcrypt($data['password']);
