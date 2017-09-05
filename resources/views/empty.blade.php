@@ -43,7 +43,7 @@
     @yield('body')
 </div>
 
-<script src="{{ mix('js/app.js') }}"></script>
+<script src="{{ mix('js/theme.js') }}"></script>
 @stack('scripts')
 @yield('page-scripts')
 </body>
