@@ -41,9 +41,9 @@ class CreateUserTest extends TestCase
     }
 
     /** @test */
-    public function unauthorized_user_canot_create_user()
+    public function unauthorized_user_cannot_create_user()
     {
-        $data = raw(User::class, ['password' => 'password', 'password_confirmation' => 'password']);
+        $data = raw(User::class);
 
         $this
             ->post(route('back.users.store'), $data)

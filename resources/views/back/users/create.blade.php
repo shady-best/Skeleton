@@ -15,7 +15,7 @@
                 </div>
 
                 <div class="content">
-                    {!! Form::open(['method' => 'post', 'route' => ['back.profile'], 'files' => true]) !!}
+                    {!! Form::open(['method' => 'post', 'route' => ['back.users.store']]) !!}
                         <div class="row">
                             <div class="col-md-6">
                                 {!! Form::openGroup('name', trans('dictionary.name')) !!}
